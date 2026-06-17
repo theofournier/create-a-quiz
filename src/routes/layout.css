@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* ============================================================
+   Live Quiz — Design tokens (Tailwind v4 @theme)
+
+   THEMING: this @theme block is the single source of truth for
+   the palette. Change the ~13 brand/surface/accent hex values
+   below (plus brand.ts and the logo) to reskin the whole app.
+   ============================================================ */
+
+@theme {
+	/* ---- Brand palette (edit these to reskin) ---- */
+	--color-brand: #2d4a35; /* primary brand colour       */
+	--color-brand-deep: #243b2a; /* darker brand shade         */
+	--color-brand-deeper: #1c2f21; /* darkest brand shade        */
+	--color-brand-soft: #8fa882; /* muted/secondary brand      */
+	--color-brand-soft-2: #a8bd9c; /* lighter muted brand        */
+	--color-brand-tint: #dce5d4; /* faint brand wash           */
+	--color-surface: #f5f2eb; /* page background            */
+	--color-surface-2: #ede8df; /* raised surface background  */
+	--color-accent: #c9a96e; /* accent / highlight         */
+	--color-accent-soft: #d9be8b; /* lighter accent             */
+	--color-accent-deep: #a8854b; /* darker accent              */
+
+	/* ---- Semantic ---- */
+	--color-ink: #243127;
+	--color-ink-soft: #54604f;
+	--color-ink-faint: #8c9486;
+	--color-on-brand: #f2efe7;
+	--color-true: #5b7e54;
+	--color-false: #b06a55;
+
+	/* ---- Typography ---- */
+	--font-display: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+	--font-serif: 'Cormorant Garamond', Georgia, serif;
+	--font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+	--font-ui: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+	/* ---- Radius ---- */
+	--radius-sm: 6px;
+	--radius-md: 12px;
+	--radius-lg: 20px;
+	--radius-xl: 28px;
+
+	/* ---- Shadows ---- */
+	--shadow-card: 0 1px 2px rgba(36, 49, 39, 0.05), 0 8px 28px rgba(36, 49, 39, 0.08);
+	--shadow-pop: 0 18px 50px rgba(28, 47, 33, 0.22);
+	--shadow-polaroid: 0 2px 4px rgba(0, 0, 0, 0.1), 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+/* ---- CSS custom properties for inline use (reference the @theme tokens) ---- */
+:root {
+	--brand: var(--color-brand);
+	--brand-deep: var(--color-brand-deep);
+	--brand-deeper: var(--color-brand-deeper);
+	--brand-soft: var(--color-brand-soft);
+	--brand-soft-2: var(--color-brand-soft-2);
+	--brand-tint: var(--color-brand-tint);
+	--surface-2: var(--color-surface-2);
+	--surface: var(--color-surface);
+	--accent: var(--color-accent);
+	--accent-soft: var(--color-accent-soft);
+	--accent-deep: var(--color-accent-deep);
+	--ink: var(--color-ink);
+	--ink-soft: var(--color-ink-soft);
+	--ink-faint: var(--color-ink-faint);
+	--on-brand: var(--color-on-brand);
+	--on-brand-soft: rgba(242, 239, 231, 0.66);
+	--line: rgba(45, 74, 53, 0.14);
+	--line-soft: rgba(45, 74, 53, 0.08);
+	--true: var(--color-true);
+	--false: var(--color-false);
+	--display: var(--font-display);
+	--serif: var(--font-serif);
+	--serif-font: var(--font-serif);
+	--script: var(--font-script);
+	--ui: var(--font-ui);
+	--shadow-card: var(--shadow-card);
+	--shadow-pop: var(--shadow-pop);
+	--shadow-polaroid: var(--shadow-polaroid);
+}
+
+/* ---- Texture classes ---- */
+.tex-surface {
+	background-color: var(--surface);
+	background-image:
+		repeating-linear-gradient(0deg, rgba(120, 110, 90, 0.025) 0 1px, transparent 1px 3px),
+		repeating-linear-gradient(90deg, rgba(120, 110, 90, 0.025) 0 1px, transparent 1px 3px);
+}
+.tex-surface-2 {
+	background-color: var(--surface-2);
+	background-image:
+		repeating-linear-gradient(0deg, rgba(120, 110, 90, 0.022) 0 1px, transparent 1px 3px),
+		repeating-linear-gradient(90deg, rgba(120, 110, 90, 0.022) 0 1px, transparent 1px 3px);
+}
+.tex-brand {
+	background-color: var(--brand);
+	background-image: radial-gradient(
+		120% 80% at 50% -10%,
+		rgba(255, 255, 255, 0.05),
+		transparent 60%
+	);
+}
+.tex-brand-deep {
+	background-color: var(--brand-deep);
+	background-image: radial-gradient(
+		120% 70% at 50% -10%,
+		rgba(143, 168, 130, 0.1),
+		transparent 62%
+	);
+}
+
+/* ---- Monogram mark (renders brand.monogram as text; size + colour set inline) ----
+   To use a logo image instead, set brand.logoMask and replace this rule with:
+   .monogram { display: inline-block; -webkit-mask: url('/logo-mask.png') center / contain
+   no-repeat; mask: url('/logo-mask.png') center / contain no-repeat; } */
+.monogram {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--display);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	user-select: none;
+}
+
+/* ---- Image placeholder ---- */
+.ph {
+	background-color: #e6e0d4;
+	background-image: repeating-linear-gradient(
+		45deg,
+		rgba(45, 74, 53, 0.07) 0 2px,
+		transparent 2px 11px
+	);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: rgba(45, 74, 53, 0.55);
+	font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	font-size: 10px;
+	letter-spacing: 0.04em;
+	text-align: center;
+	text-transform: uppercase;
+}
+.ph-dark {
+	background-color: #2a3b2e;
+	background-image: repeating-linear-gradient(
+		45deg,
+		rgba(255, 255, 255, 0.05) 0 2px,
+		transparent 2px 11px
+	);
+	color: rgba(242, 239, 231, 0.5);
+}
+
+/* ---- Global rendering ---- */
+* {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* ---- Keyframes (gentle, never aggressive) ---- */
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes pulse-ring {
+	0%,
+	100% {
+		opacity: 0.5;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+@keyframes drift {
+	from {
+		transform: translateY(-6px);
+	}
+	to {
+		transform: translateY(6px);
+	}
+}
+@keyframes sheen {
+	from {
+		background-position: -120% 0;
+	}
+	to {
+		background-position: 220% 0;
+	}
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
